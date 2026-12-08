@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0078d4">
+  <title>Leitor de Texto em Voz Alta Online Grátis (PT-BR)</title>
+  <meta name="description" content="Converta texto em voz natural em português grátis no navegador. Salve as últimas 20 mensagens para repetir com 1 clique e use dicionário automático de abreviações (vc, tmb, ts).">
+  <meta name="keywords" content="leitor de texto em voz alta, text to speech português, texto para voz online grátis, sintetizador de voz navegador, comunicação alternativa, acessibilidade vocal">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Leitor em Voz Alta">
+  <!-- Substitua https://SEU-DOMINIO.com pela URL real onde a página for publicada -->
+  <link rel="canonical" href="https://SEU-DOMINIO.com/t2s.html">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Leitor em Voz Alta">
+  <meta property="og:title" content="Leitor de Texto em Voz Alta Online Grátis | PT-BR">
+  <meta property="og:description" content="Transforme texto em fala natural direto no navegador, com histórico local das últimas 20 mensagens e dicionário inteligente de abreviações.">
+  <meta property="og:url" content="https://SEU-DOMINIO.com/t2s.html">
+  <meta property="og:image" content="https://SEU-DOMINIO.com/preview-leitor-voz.png">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Leitor de Texto em Voz Alta Online Grátis | PT-BR">
+  <meta name="twitter:description" content="Fale textos no navegador com vozes em português, repita mensagens salvas com um clique e expanda abreviações automaticamente.">
+  <meta name="twitter:image" content="https://SEU-DOMINIO.com/preview-leitor-voz.png">
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230078d4'/%3E%3Cpath d='M16 26h10l12-10v32L26 38H16z' fill='%23fff'/%3E%3Cpath d='M44 22c4 4 4 16 0 20M49 16c7 7 7 25 0 32' stroke='%23fff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Leitor de Texto em Voz Alta",
+      "description": "Ferramenta gratuita no navegador para converter texto em voz em português, com histórico das 20 últimas mensagens e dicionário de abreviações.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+  </script>
+  <!-- Google tag (gtag.js) - Substitua G-XXXXXXXXXX pelo seu ID de métrica do Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <link rel="stylesheet" href="t2s.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Leitor em Voz Alta</h2>
+    <textarea id="campoTexto" enterkeyhint="send" placeholder="Digite sua frase aqui e pressione Enter..."></textarea>
+
+    <div class="acoes">
+      <button type="button" id="btnFalar" class="btn-primario">Falar</button>
+      <span class="status-db" id="statusDb"></span>
+    </div>
+
+    <div class="controles">
+      <label for="seletorVoz">Voz do Edge:</label>
+      <select id="seletorVoz"></select>
+    </div>
+
+    <p class="dica">Pressione <strong>Enter</strong> para falar e salvar. Use <strong>Shift + Enter</strong> para pular linha sem falar.</p>
+
+    <div class="secao">
+      <div class="secao-cabecalho">
+        <h3>Últimas mensagens <span class="contador" id="contadorMensagens">(0/20)</span></h3>
+        <button type="button" id="btnLimparHistorico" class="btn-secundario">Limpar histórico</button>
+      </div>
+      <ul id="listaMensagens" class="lista-mensagens"></ul>
+    </div>
+
+    <div class="secao">
+      <details class="dicionario-detalhes">
+        <summary>Dicionário de abreviações (<span id="contadorAbreviacoes">0</span>)</summary>
+        <form id="formAbreviacao" class="dicionario-form">
+          <input type="text" id="inputAbrev" placeholder="Abreviação (ex: vc)" required>
+          <input type="text" id="inputExpansao" placeholder="Falar como (ex: você)" required>
+          <button type="submit" class="btn-primario">Salvar</button>
+        </form>
+        <div id="listaAbreviacoes" class="dicionario-lista"></div>
+        <div class="dicionario-rodape">
+          <span class="status-db">As abreviações são substituídas automaticamente ao falar.</span>
+          <button type="button" id="btnRestaurarPadrao" class="btn-secundario">Restaurar padrões</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script src="t2s.js"></script>
+
+</body>
+</html>
